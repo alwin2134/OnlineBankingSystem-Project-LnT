@@ -1,0 +1,16 @@
+# Compiled Java artifacts
+out/
+bin/
+*.class
+*.jar
+*.war
+
+# IDE & OS files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db

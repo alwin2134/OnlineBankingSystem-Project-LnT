@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Banking System — Web Portal</title>
+  <style>
+    :root {
+      --primary: #0A2540;
+      --action: #1458E5;
+      --success: #0D9488;
+      --bg: #F0F4FA;
+    }
+    body {
+      margin: 0; font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg); color: var(--primary);
+      display: flex; min-height: 100vh; align-items: center; justify-content: center;
+    }
+    .card {
+      background: #fff; border-radius: 12px; padding: 2rem; width: 100%; max-width: 400px;
+      box-shadow: 0 10px 30px rgba(10, 37, 64, 0.1); border-top: 5px solid var(--action);
+    }
+    h1 { margin: 0 0 0.25rem; font-size: 1.5rem; }
+    p.sub { margin: 0 0 1.5rem; color: #52606D; font-size: 0.9rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; }
+    input {
+      width: 100%; box-sizing: border-box; padding: 0.65rem 0.75rem; margin-bottom: 1rem;
+      border: 1px solid #CBD5E1; border-radius: 8px; font-size: 0.95rem;
+    }
+    button {
+      width: 100%; padding: 0.75rem; border: none; border-radius: 8px;
+      background: var(--action); color: #fff; font-weight: 600; font-size: 1rem; cursor: pointer;
+    }
+    button:hover { background: #0F46BD; }
+    .badge {
+      display: inline-block; margin-top: 1rem; padding: 0.25rem 0.6rem; border-radius: 999px;
+      background: rgba(13, 148, 136, 0.12); color: var(--success); font-size: 0.75rem; font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Online Banking System</h1>
+    <p class="sub">Servlet Web Portal (AuthServlet &bull; TransactionServlet &bull; AdminServlet)</p>
+    <form action="auth" method="post">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" placeholder="yash or admin" required />
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" placeholder="Enter password" required />
+      <button type="submit">Sign In</button>
+    </form>
+    <span class="badge">HTTPS / Jakarta Servlet 6.0 Ready</span>
+  </div>
+</body>
+</html>

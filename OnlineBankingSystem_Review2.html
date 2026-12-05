@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Online Banking System — Project Review 2</title>
+  <style>
+    @page { size: 13.333in 7.5in; margin: 0; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0; font-family: "Segoe UI", system-ui, sans-serif;
+      background: #1E293B; color: #0A2540;
+    }
+    .slide {
+      width: 13.333in; height: 7.5in; margin: 0 auto 20px; position: relative;
+      background: #F8FAFC; overflow: hidden; page-break-after: always;
+      display: flex; flex-direction: column; padding: 0.55in 0.7in;
+      border-left: 14px solid #1458E5;
+    }
+    .slide.title-slide {
+      background: #0A2540; color: #FFFFFF; border-left: none;
+      justify-content: center; padding-left: 1.1in;
+    }
+    .title-accent {
+      position: absolute; left: 0.7in; top: 1.8in; bottom: 1.8in; width: 10px;
+      background: #0D9488; border-radius: 4px;
+    }
+    .title-slide h1 { font-size: 52px; margin: 0 0 12px; font-weight: 700; }
+    .title-slide p.subtitle { font-size: 24px; color: #CBD5E1; margin: 0 0 48px; }
+    .team-label { color: #0D9488; font-size: 15px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 8px; }
+    .team-names { font-size: 22px; color: #FFFFFF; font-weight: 500; }
+
+    h2 { font-size: 34px; color: #0A2540; margin: 0 0 24px; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; flex: 1; }
+    .card {
+      background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 10px;
+      padding: 22px 24px; display: flex; flex-direction: column;
+    }
+    .card.blue-top { border-top: 6px solid #1458E5; }
+    .card.teal-top { border-top: 6px solid #0D9488; }
+    .card.navy-top { border-top: 6px solid #0A2540; }
+    .card.soft { background: #EEF4FD; border-color: #BFDBFE; }
+    .card h3 { margin: 0 0 12px; font-size: 20px; color: #0A2540; }
+    ul { margin: 0; padding-left: 20px; line-height: 1.65; font-size: 16px; color: #1E293B; }
+    li { margin-bottom: 6px; }
+
+    pre {
+      background: #0B192C; color: #E2E8F0; padding: 18px 20px; border-radius: 10px;
+      font-family: Consolas, "Courier New", monospace; font-size: 14px; line-height: 1.5;
+      margin: 0; overflow: hidden;
+    }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 13px;
+      font-weight: 700; background: #DBEAFE; color: #1458E5; margin-bottom: 10px;
+    }
+    .badge.teal { background: #CCFBF1; color: #0D9488; }
+    .palette-row { display: flex; gap: 18px; margin-bottom: 18px; }
+    .swatch { width: 120px; text-align: center; font-size: 14px; font-weight: 600; }
+    .swatch-box { height: 74px; border-radius: 8px; margin-bottom: 6px; border: 1px solid #CBD5E1; }
+
+    .footer {
+      position: absolute; bottom: 0.3in; left: 0.7in; right: 0.7in;
+      display: flex; justify-content: space-between; font-size: 13px; color: #64748B;
+    }
+    .wireframe {
+      border: 2px solid #1458E5; border-radius: 8px; background: #fff; padding: 10px;
+      display: flex; flex-direction: column; height: 340px;
+    }
+    .wf-top { height: 26px; background: #1458E5; border-radius: 4px; margin-bottom: 8px; }
+    .wf-body { display: flex; flex: 1; gap: 8px; }
+    .wf-side { width: 56px; border-radius: 4px; }
+    .wf-main { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .wf-row { flex: 1; background: #E2E8F0; border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+  <!-- Slide 1: Title -->
+  <section class="slide title-slide">
+    <div class="title-accent"></div>
+    <h1>Online Banking System</h1>
+    <p class="subtitle">Project Review 2: Implementation, Servlets, Database Integration &amp; UI</p>
+    <div class="team-label">Team Members</div>
+    <div class="team-names">Yash Singh &nbsp;|&nbsp; Ishita Rao &nbsp;|&nbsp; Saumya Dixit &nbsp;|&nbsp; Alwin Mathew</div>
+  </section>
+
+  <!-- Slide 2: Review 2 Objectives & Progress -->
+  <section class="slide">
+    <h2>Review 2 Scope &amp; Progress</h2>
+    <div class="grid-2">
+      <div class="card teal-top">
+        <span class="badge teal">COMPLETED FROM REVIEW 1 ROADMAP</span>
+        <h3>Core Deliverables Implemented</h3>
+        <ul>
+          <li>All 5 JDBC DAO classes with <code>PreparedStatement</code> &amp; <code>try-with-resources</code></li>
+          <li>SHA-256 authentication &amp; customer registration (<code>PasswordUtil</code>)</li>
+          <li>Atomic deposits, withdrawals, &amp; transfers with <code>commit()</code> / <code>rollback()</code></li>
+          <li>Jakarta Servlet 6.0 web endpoints (<code>Auth</code>, <code>Transaction</code>, <code>Admin</code>)</li>
+          <li>Responsive Swing dashboards with custom <code>Graphics2D</code> metrics chart</li>
+          <li>Multithreaded async transfers &amp; automated 10-case <code>TestSuite</code></li>
+        </ul>
+      </div>
+      <div class="card soft">
+        <span class="badge">RUBRIC ALIGNMENT</span>
+        <h3>Review 2 Evaluation Focus</h3>
+        <ul>
+          <li><strong>Project Structure &amp; Code Quality:</strong> Modular packages, Javadocs, custom exceptions</li>
+          <li><strong>Database Design &amp; Connectivity:</strong> 5-table MySQL schema + live/demo fallback</li>
+          <li><strong>Servlet Implementation:</strong> Session-based HTTP endpoints + <code>web.xml</code></li>
+          <li><strong>UI/UX &amp; Responsiveness:</strong> Layout managers, theme consistency, live table filters</li>
+          <li><strong>Testing &amp; Collaboration:</strong> Verified unit, integration, and concurrency tests</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer"><span>Online Banking System | Review 2</span><span>2</span></div>
+  </section>
+
+  <!-- Slide 3: Project Structure -->
+  <section class="slide">
+    <h2>Modular Project Structure</h2>
+    <div class="grid-2">
+      <pre>OnlineBankingSystem/
+├── src/
+│   ├── model/       # User, Admin, Customer, Account,
+│   │                # SavingsAccount, CurrentAccount, Transaction
+│   ├── dao/         # UserDAO, AccountDAO, TransactionDAO,
+│   │                # ServiceDAO, SettingsDAO
+│   ├── service/     # BankingService, AdminService
+│   ├── servlet/     # AuthServlet, TransactionServlet, AdminServlet
+│   ├── exception/   # InsufficientFundsException, InvalidAccountException
+│   ├── util/        # DBConnection, PasswordUtil
+│   ├── ui/          # Theme, LoginFrame, AdminDashboardFrame,
+│   │                # CustomerDashboardFrame, Main
+│   └── test/        # TestSuite (10 unit &amp; concurrency tests)
+├── database/
+│   └── schema.sql   # 5-table MySQL schema + seed data
+├── web/
+│   ├── WEB-INF/web.xml
+│   └── index.html
+└── README.md</pre>
+      <div class="card blue-top">
+        <h3>Layered Architecture</h3>
+        <ul>
+          <li><strong>Presentation Layer:</strong> Java Swing GUI (<code>ui/</code>) &amp; Jakarta Servlets (<code>servlet/</code>)</li>
+          <li><strong>Service Layer:</strong> Business rules, validation, thread pool &amp; transaction boundaries</li>
+          <li><strong>DAO Layer:</strong> Parameterized SQL queries isolated from UI logic</li>
+          <li><strong>Domain Model:</strong> Abstract classes, interfaces, and custom checked exceptions</li>
+          <li><strong>Database:</strong> MySQL <code>bankdb</code> with automatic in-memory fallback for standalone demos</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer"><span>Online Banking System | Review 2</span><span>3</span></div>
+  </section>
+
+  <!-- Slide 4: Database & JDBC Connectivity -->
+  <section class="slide">
+    <h2>Database Design &amp; JDBC Integration</h2>
+    <div class="grid-2">
+      <div class="card navy-top">
+        <h3>5-Table Relational Schema (<code>schema.sql</code>)</h3>
+        <ul>
+          <li><code>users</code> — PK <code>user_id</code>, unique <code>username</code>/<code>email</code>, SHA-256 <code>password_hash</code>, <code>role</code></li>
+          <li><code>accounts</code> — PK <code>account_id</code>, FK <code>user_id</code>, <code>account_type</code>, <code>balance</code>, <code>status</code></li>
+          <li><code>transactions</code> — PK <code>txn_id</code>, FK <code>account_id</code>, <code>txn_type</code>, <code>amount</code>, <code>balance_after</code></li>
+          <li><code>services</code> — PK <code>service_id</code>, FK <code>user_id</code>, <code>LOAN</code>/<code>INVESTMENT</code>, <code>status</code></li>
+          <li><code>system_settings</code> — PK <code>setting_key</code>, <code>setting_value</code></li>
+        </ul>
+      </div>
+      <pre>// Atomic Transfer in BankingService.java
+conn.setAutoCommit(false);
+try {
+    from.transfer(to, amount);
+    accountDAO.updateBalance(conn, from.getAccountId(), from.getBalance());
+    accountDAO.updateBalance(conn, to.getAccountId(), to.getBalance());
+    transactionDAO.recordTransaction(conn, debitTxn);
+    transactionDAO.recordTransaction(conn, creditTxn);
+    conn.commit();
+} catch (Exception ex) {
+    conn.rollback();
+    throw ex;
+}</pre>
+    </div>
+    <div class="footer"><span>Online Banking System | Review 2</span><span>4</span></div>
+  </section>
+
+  <!-- Slide 5: Servlet Implementation -->
+  <section class="slide">
+    <h2>Jakarta Servlet Web Layer</h2>
+    <div class="grid-3">
+      <div class="card blue-top">
+        <span class="badge">@WebServlet("/auth")</span>
+        <h3>AuthServlet</h3>
+        <ul>
+          <li><code>POST</code> login &amp; customer registration</li>
+          <li><code>GET</code> session status &amp; logout</li>
+          <li>Creates <code>HttpSession</code> with authenticated <code>User</code></li>
+        </ul>
+      </div>
+      <div class="card teal-top">
+        <span class="badge teal">@WebServlet("/transactions")</span>
+        <h3>TransactionServlet</h3>
+        <ul>
+          <li><code>GET</code> returns user accounts &amp; transaction JSON</li>
+          <li><code>POST</code> executes <code>DEPOSIT</code>, <code>WITHDRAW</code>, or <code>TRANSFER</code></li>
+          <li>Enforces session authentication (<code>401</code> if missing)</li>
+        </ul>
+      </div>
+      <div class="card navy-top">
+        <span class="badge">@WebServlet("/admin")</span>
+        <h3>AdminServlet</h3>
+        <ul>
+          <li>Role-guarded (<code>403 Forbidden</code> for non-admins)</li>
+          <li><code>GET</code> user counts &amp; volume metrics</li>
+          <li><code>POST</code> updates <code>system_settings</code> &amp; deletes users</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer"><span>Online Banking System | Review 2</span><span>5</span></div>
+  </section>
+
+  <!-- Slide 6: OOP & Multithreading -->
+  <section class="slide">
+    <h2>OOP Design &amp; Multithreaded Execution</h2>
+    <div class="grid-2">
+      <div class="card blue-top">
+        <h3>Polymorphism &amp; Encapsulation</h3>
+        <ul>
+          <li><strong><code>User</code> (abstract):</strong> Extended by <code>Admin</code> and <code>Customer</code> with role-specific dashboard titles.</li>
+          <li><strong><code>Transactable</code> &rarr; <code>Account</code>:</strong> Subclassed by <code>SavingsAccount</code> (500.00 min balance) and <code>CurrentAccount</code> (10,000.00 overdraft limit).</li>
+          <li><strong>Custom Exceptions:</strong> <code>InsufficientFundsException</code> and <code>InvalidAccountException</code> provide clear error recovery.</li>
+        </ul>
+      </div>
+      <div class="card teal-top">
+        <h3>Thread Safety &amp; Concurrency</h3>
+        <ul>
+          <li><strong><code>synchronized</code> Operations:</strong> Account <code>deposit()</code>, <code>withdraw()</code>, and <code>transfer()</code> prevent lost updates.</li>
+          <li><strong>Thread Pool:</strong> <code>Executors.newFixedThreadPool(4)</code> powers <code>BankingService.transferAsync()</code>.</li>
+          <li><strong>Verified Invariant:</strong> 10 concurrent async transfers preserve exact total system balance.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer"><span>Online Banking System | Review 2</span><span>6</span></div>
+  </section>
+
+  <!-- Slide 7: UI/UX, Aesthetics & Responsiveness -->
+  <section class="slide">
+    <h2>UI Design, Aesthetics &amp; Responsiveness</h2>
+    <div class="grid-2">
+      <div>
+        <div class="palette-row">
+          <div class="swatch"><div class="swatch-box" style="background:#0A2540;"></div>Primary #0A2540</div>
+          <div class="swatch"><div class="swatch-box" style="background:#1458E5;"></div>Action #1458E5</div>
+          <div class="swatch"><div class="swatch-box" style="background:#0D9488;"></div>Success #0D9488</div>
+          <div class="swatch"><div class="swatch-box" style="background:#F0F4FA;"></div>Bg #F0F4FA</div>
+        </div>
+        <div class="card soft">
+          <h3>Responsive Swing Decisions</h3>
+          <ul>
+            <li>Uses <code>BorderLayout</code>, <code>GridBagLayout</code>, <code>GridLayout</code>, and <code>CardLayout</code> (no hardcoded pixel bounds)</li>
+            <li>Consistent <code>Theme</code> typography, card borders, and high-contrast buttons</li>
+            <li>Live <code>TableRowSorter</code> search filtering on transaction tables</li>
+            <li>Confirmation dialogs before executing financial operations</li>
+            <li>Custom <code>Graphics2D</code> bar chart on Admin Metrics screen</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-2" style="gap:16px; align-content:start;">
+        <div class="wireframe">
+          <div class="wf-top"></div>
+          <div class="wf-body">
+            <div class="wf-side" style="background:#0A2540;"></div>
+            <div class="wf-main">
+              <div style="display:flex; gap:6px; height:48px;">
+                <div style="flex:1; background:#0D9488; border-radius:4px;"></div>
+                <div style="flex:1; background:#0D9488; border-radius:4px;"></div>
+                <div style="flex:1; background:#0D9488; border-radius:4px;"></div>
+              </div>
+              <div class="wf-row"></div>
+            </div>
+          </div>
+          <div style="text-align:center; font-weight:700; margin-top:6px;">Admin Dashboard</div>
+        </div>
+        <div class="wireframe">
+          <div class="wf-top"></div>
+          <div class="wf-body">
+            <div class="wf-side" style="background:#0D9488;"></div>
+            <div class="wf-main">
+              <div style="height:64px; background:#1458E5; border-radius:4px;"></div>
+              <div class="wf-row"></div>
+              <div class="wf-row"></div>
+            </div>
+          </div>
+          <div style="text-align:center; font-weight:700; margin-top:6px;">Customer Dashboard</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>Online Banking System | Review 2</span><span>7</span></div>
+  </section>
+
+  <!-- Slide 8: Verification & Test Results -->
+  <section class="slide">
+    <h2>Verification &amp; Automated Test Results</h2>
+    <div class="grid-2">
+      <pre>PS&gt; java -cp out test.TestSuite
+[PASS] Admin authentication
+[PASS] Customer authentication
+[PASS] Invalid password rejected
+[PASS] Registration creates default SavingsAccount with 1000.00
+[PASS] SavingsAccount enforces 500.00 minimum balance
+[PASS] CurrentAccount allows overdraft within 10000.00 limit
+[PASS] Failed transfer preserves source account balance
+[PASS] 10 concurrent async transfers conserve total balance
+[PASS] Admin approves service request
+[PASS] Admin operational metrics aggregate transfer volume
+
+ALL 10 TESTS PASSED.</pre>
+      <div class="card teal-top">
+        <h3>What Was Verified</h3>
+        <ul>
+          <li>Compiled cleanly with JDK 26 (<code>javac -d out</code>)</li>
+          <li>Verified SHA-256 login &amp; automatic SavingsAccount provisioning on registration</li>
+          <li>Verified polymorphic withdrawal limits across Savings vs Current accounts</li>
+          <li>Verified atomic balance preservation on invalid transfer targets</li>
+          <li>Verified thread-safe concurrency across 10 parallel async transfers</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer"><span>Online Banking System | Review 2</span><span>8</span></div>
+  </section>
+
+  <!-- Slide 9: Teamwork & GitHub Checklist -->
+  <section class="slide">
+    <h2>Teamwork &amp; Submission Checklist</h2>
+    <div class="grid-2">
+      <div class="card blue-top">
+        <h3>Team Contributions</h3>
+        <ul>
+          <li><strong>Yash Singh:</strong> Domain models (<code>model/</code>), custom exceptions, &amp; OOP hierarchy</li>
+          <li><strong>Ishita Rao:</strong> MySQL schema (<code>schema.sql</code>) &amp; all 5 JDBC DAO classes</li>
+          <li><strong>Saumya Dixit:</strong> Swing UI (<code>Theme</code>, dashboards, charts) &amp; web portal</li>
+          <li><strong>Alwin Mathew:</strong> <code>BankingService</code>, Jakarta Servlets, multithreading &amp; <code>TestSuite</code></li>
+        </ul>
+      </div>
+      <div class="card soft">
+        <h3>GitHub &amp; Submission Readiness</h3>
+        <ul>
+          <li>Modular package structure with Javadoc comments</li>
+          <li><code>README.md</code> with setup, MySQL, Swing, and Tomcat instructions</li>
+          <li><code>database/schema.sql</code> ready for one-command MySQL import</li>
+          <li>All 10 automated tests passing prior to submission</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer"><span>Online Banking System | Review 2</span><span>9</span></div>
+  </section>
+
+</body>
+</html>
